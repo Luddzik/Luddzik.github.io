@@ -135,7 +135,7 @@ export default function PrivacyPolicy() {
 
             <div className={styles.note}>
               Note: Our games do not collect or process any sensitive medical information. They
-              are designed purely for entertainment.
+              are designed for entertainment and learning.
             </div>
           </section>
 
