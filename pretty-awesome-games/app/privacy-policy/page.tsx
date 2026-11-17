@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       <main className={styles.page} id="top">
         <div className={styles.container}>
           <h1>Privacy Policy</h1>
-          <p className={styles.lastUpdated}>Last Updated: 14 September, 2026</p>
+          <p className={styles.lastUpdated}>Last Updated: 17 November, 2026</p>
 
           <p className={styles.intro}>Thank you for playing our games!</p>
 
@@ -42,32 +42,63 @@ export default function PrivacyPolicy() {
               game is sent to us.
             </p>
             <p>
-              Your progress is written to a save file on your own computer. It stays there,
+              Your progress is written to a save file on your own device. It stays there,
               deleting it deletes the data, and we never receive a copy.
             </p>
 
-            <h3>b. The store you get the game from</h3>
+            <h3>b. Mixed reality apps on Meta Quest</h3>
             <p>
-              Our games are distributed through storefronts such as Steam and itch.io. Those
-              platforms have their own accounts, their own payment handling and their own data
-              collection, all governed by their own privacy policies rather than this one — see{" "}
+              Our mixed reality apps, such as Clearbox, use a few headset features while they
+              run, and only on the headset itself:
+            </p>
+            <ul>
+              <li>
+                <strong>Hand tracking</strong>, so you can grab, turn and point at things with your
+                hands.
+              </li>
+              <li>
+                <strong>Your room layout</strong> as the headset already knows it (for example,
+                where a table is), so the app can place things in your room. The app does not save
+                it.
+              </li>
+              <li>
+                <strong>Passthrough</strong>, to show your real room behind the app. The headset
+                draws that view itself; our apps never receive camera images.
+              </li>
+            </ul>
+            <p>
+              None of this is recorded, stored or sent to us. The settings these apps remember,
+              such as the background you chose or the jobs you have finished, are stored on the
+              headset and deleted when you uninstall the app.
+            </p>
+
+            <h3>c. The store you get the game from</h3>
+            <p>
+              Our games are distributed through storefronts such as Steam, itch.io and the Meta
+              Horizon Store. Those platforms have their own accounts, their own payment handling
+              and their own data collection, all governed by their own privacy policies rather
+              than this one — see{" "}
               <a
                 href="https://store.steampowered.com/privacy_agreement/"
                 rel="noopener noreferrer"
                 target="_blank"
               >
                 Valve&rsquo;s privacy policy
-              </a>{" "}
-              and{" "}
+              </a>
+              ,{" "}
               <a href="https://itch.io/docs/legal/privacy-policy" rel="noopener noreferrer" target="_blank">
                 itch.io&rsquo;s privacy policy
+              </a>{" "}
+              and{" "}
+              <a href="https://www.meta.com/legal/privacy-policy/" rel="noopener noreferrer" target="_blank">
+                Meta&rsquo;s privacy policy
               </a>
               . What reaches us from them is aggregate reporting — how many copies sold,
               wishlists, refunds, broad country and platform breakdowns — which does not
               identify individual players.
             </p>
 
-            <h3>c. Feedback you choose to send us</h3>
+            <h3>d. Feedback you choose to send us</h3>
             <p>
               Some builds offer a feedback button that opens an optional form hosted on Google
               Forms. It requires no sign-in, and you decide what to write. If you include your
@@ -75,7 +106,7 @@ export default function PrivacyPolicy() {
               the form submission under its own privacy policy.
             </p>
 
-            <h3>d. This website</h3>
+            <h3>e. This website</h3>
             <p>
               This site is a set of static pages hosted on GitHub Pages. It sets{" "}
               <strong>no cookies</strong> and carries no analytics, no advertising and no
@@ -96,7 +127,7 @@ export default function PrivacyPolicy() {
               .
             </p>
 
-            <h3>e. Contact information</h3>
+            <h3>f. Contact information</h3>
             <p>
               If you contact us by email, we receive your email address and whatever you choose
               to tell us, and we keep it only as long as needed to answer you.
@@ -145,7 +176,7 @@ export default function PrivacyPolicy() {
             <h3>a. Service Providers</h3>
             <p>
               We rely on a small number of third parties to run the Service: the storefront
-              distributing a game (such as Valve or itch.io), GitHub for hosting this website,
+              distributing a game (such as Valve, itch.io or Meta), GitHub for hosting this website,
               Google for the optional feedback form, and our email provider. Each processes data
               under its own privacy policy and only for the purposes described in section 1.
             </p>
@@ -182,7 +213,7 @@ export default function PrivacyPolicy() {
               outlined in this Privacy Policy, or as required by law. In practice that means
               correspondence and feedback are kept while they are still useful and then deleted.
               Your game progress is not ours to retain at all — it lives in a save file on your
-              own computer, and clearing it removes it permanently.
+              own device, and clearing it removes it permanently.
             </p>
           </section>
 
