@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="th">
+<!--
+  Where a friend's invitation to a room of "ศึกนักตอบ" leads: https://www.iskragames.com/room/#1234
+  LINE makes only web addresses tappable, so this page opens the game. The number stays behind the #, so it never reaches a server.
+  The game reads the same address (Links.cs in the repo tt). When a store page is live, fill in its line below.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>มาเล่นศึกนักตอบกัน</title>
+<meta name="description" content="เพื่อนรออยู่ในห้องแล้ว ตอบให้ตรงใจคนไทย">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fee6d2">
+<meta property="og:title" content="มาเล่นศึกนักตอบกัน">
+<meta property="og:description" content="เพื่อนรออยู่ในห้องแล้ว ตอบให้ตรงใจคนไทย">
+<meta property="og:image" content="https://www.iskragames.com/room/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Itim;src:url(itim.woff) format("woff");font-display:block}
+*{box-sizing:border-box;margin:0}
+html{background:#fee6d2;color:#241e1b;font:24px/1.3 Itim,"Sukhumvit Set","Noto Sans Thai",sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom))}
+.title{width:min(46vw,190px,24svh);height:auto}
+.boxes{width:min(100%,360px,44svh);height:auto;margin:min(4svh,34px) 0 min(3svh,24px)}
+h1{font-size:30px;font-weight:400}
+#code{font-size:84px;line-height:1.15;color:#bf3425;letter-spacing:.06em;margin-right:-.06em;-webkit-text-stroke:2px #bf3425;-webkit-user-select:all;user-select:all}
+.go{display:grid;place-items:center;width:min(100%,342px);aspect-ratio:1026/304;margin-top:min(2svh,16px);background:url(button.webp) center/100% 100% no-repeat;color:#fceac9;font-size:42px;text-decoration:none;-webkit-text-stroke:.8px #fceac9;touch-action:manipulation;transition:transform .09s}
+.go:active{transform:scale(.96)}
+.get{margin-top:min(3svh,22px);font-size:22px;max-width:19em}
+.get a{color:inherit;text-underline-offset:7px;text-decoration-thickness:2.5px}
+a:focus-visible{outline:3px solid #241e1b;outline-offset:4px;border-radius:14px}
+[hidden]{display:none!important}
+@media (max-height:700px){body{padding-top:16px;padding-bottom:16px}.title{width:140px}#code{font-size:68px}.go{width:min(100%,300px);font-size:38px}}
+@media (prefers-reduced-motion:reduce){.go{transition:none}}
+</style>
+</head>
+<body>
+<img class="title" src="title.webp" width="520" height="460" alt="ศึกนักตอบ">
+<img class="boxes" src="boxes.webp" width="760" height="354" alt="">
+<h1 id="say">เพื่อนรออยู่ในห้อง</h1>
+<p id="code"></p>
+<a class="go" id="go" href="#">เข้าห้อง</a>
+<p class="get" id="get"></p>
+<script>
+// A store page that is live goes here. Empty: the page says that the game is coming.
+var ANDROID = '', IPHONE = ''; // 'https://play.google.com/store/apps/details?id=com.pag.tt', 'https://apps.apple.com/th/app/id…'
+
+var by = function (id) { return document.getElementById(id); }, ua = navigator.userAgent;
+var android = /Android/i.test(ua), iphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+function show() {
+  var m = /^#(\d{4})$/.exec(location.hash), code = m && m[1], store = android ? ANDROID : iphone ? IPHONE : '', phone = android || iphone;
+  by('say').textContent = code ? 'เพื่อนรออยู่ในห้อง' : 'มาเล่นกับเพื่อนกัน';
+  by('code').textContent = code || ''; by('code').hidden = !code;
+  by('go').hidden = !(phone && code);
+  if (code) by('go').href = android ? 'intent://room/' + code + '#Intent;scheme=suknaktob;package=com.pag.tt;end' : 'suknaktob://room/' + code;
+  var get = by('get'); get.textContent = '';
+  if (!phone) { get.textContent = 'เปิดลิงก์นี้ในมือถือนะ'; return; }
+  if (!store) { get.textContent = 'ยังไม่มีเกมใช่ไหม เกมจะมาเร็ว ๆ นี้'; return; }
+  var a = document.createElement('a'); a.href = store; a.textContent = code ? 'ยังไม่มีเกม โหลดฟรีที่นี่' : 'โหลดเกมฟรี'; get.appendChild(a);
+  if (code) { get.appendChild(document.createElement('br')); get.appendChild(document.createTextNode('แล้วใส่รหัสห้อง ' + code)); }
+}
+addEventListener('hashchange', show); show();
+</script>
+</body>
+</html>

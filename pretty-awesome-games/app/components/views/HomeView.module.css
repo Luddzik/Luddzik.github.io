@@ -1,342 +1,392 @@
 /*
- * The slashes overhang both edges so the outer cuts land off-screen; the
- * orange behind them shows through the 3px gaps as the dividing strokes.
+ * --slant is the studio's cut. The columns overhang both edges, so the outer
+ * cuts land off-screen; the orange behind them shows through the gaps.
  */
-.slashes {
+.stage {
+  --slant: 13deg;
+  container-type: size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.columns {
+  /* What the slant takes from the height, as width: tan(13deg) / 2. */
+  --over: 11.6cqh;
   display: flex;
   gap: 3px;
-  width: calc(100% + 260px);
+  width: calc(100% + 2 * var(--over));
   height: 100%;
-  margin-left: -130px;
+  margin-left: calc(-1 * var(--over));
   background: var(--accent);
 }
 
-.solo {
-  width: calc(100% + 180px);
-  border-right: 5px solid var(--accent);
-}
-
-.panel {
+.column {
   position: relative;
-  flex: 1;
+  flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
-  background: #15191c;
-  transform: skewX(-13deg);
-  transition: flex 900ms var(--ease-settle);
+  background: #0d0f11;
+  transform: skewX(calc(-1 * var(--slant)));
+  transition: flex-grow 800ms ease;
 }
 
-.panel.active {
-  flex: 2.8;
+/*
+ * The outer two are cut by the edge of the page: they get that width on top, and
+ * their contents are centred in the part one sees (--out, measured at mid-height).
+ */
+.column {
+  --out: 0px;
 }
 
-/* Counter-skewed so the art inside stands upright. The whole of it is a link. */
-.unskew {
+.column:first-child {
+  --out: var(--over);
+  flex-basis: var(--over);
+}
+
+.column:last-child {
+  --out: calc(-1 * var(--over));
+  flex-basis: var(--over);
+}
+
+.column.active {
+  flex-grow: 1.6;
+}
+
+/* Upright again inside the slanted column. The whole of it is a link. */
+.picture {
   position: absolute;
-  inset: 0 -150px;
+  inset: 0 calc(-1 * var(--over) - 2px);
   overflow: hidden;
-  transform: skewX(13deg);
+  transform: skewX(var(--slant));
 }
 
-.active .unskew {
+.active .picture {
   cursor: pointer;
 }
 
+/*
+ * As large as the stage needs and always the same, whether its column is open
+ * or not: 4:3 at full height, or wide enough for the widest open column.
+ */
 .art {
   position: absolute;
-  inset: -2%;
-  background-position: center 70%;
-  background-size: cover;
-  filter: grayscale(1) brightness(0.45);
-  transform: scale(1.07);
-  transition:
-    filter 900ms var(--ease-settle),
-    transform 1500ms var(--ease-settle);
+  top: 0;
+  left: calc(50% + var(--out) / 2);
+  width: max(134cqh, 62cqw);
+  height: 100%;
+  margin-left: calc(-0.5 * max(134cqh, 62cqw));
+  filter: grayscale(1) brightness(0.42);
+  transition: filter 800ms ease;
 }
 
-/* The focused world never quite holds still — a slow drift, like a menu backdrop. */
 .active .art {
-  filter: grayscale(0.1) brightness(0.9);
-  transform: scale(1);
-  animation: drift 26s ease-in-out infinite alternate;
-}
-
-.crew {
-  --crew-left: 10%;
-  --crew-w: 95%;
-  /* The space above the "01 / NAME" bar (95px tall). */
-  --crew-bottom: 95px;
-  --crew-h: calc(100% - 95px);
-  position: absolute;
-  /* Capped at the file's own size (725×638) so it is never enlarged; centred in its slot both ways. */
-  left: calc(var(--crew-left) + max(0px, (min(var(--crew-w), 100%) - 725px) / 2));
-  bottom: calc(var(--crew-bottom) + max(0px, (var(--crew-h) - 638px) / 2));
-  width: var(--crew-w);
-  height: var(--crew-h);
-  max-width: min(725px, 100%);
-  max-height: 638px;
-  object-fit: contain;
-  filter: grayscale(1) brightness(0.4);
-  transform: scale(0.9);
-  transition:
-    filter 900ms var(--ease-settle),
-    transform 1400ms var(--ease-settle);
-}
-
-.active .crew {
   filter: none;
-  transform: scale(1);
 }
 
-.active .unskew:hover .crew {
-  transform: scale(1.025);
+/* The world, and the characters painted into the same frame. */
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
 }
 
-.solo .crew {
-  --crew-left: 20%;
-  --crew-w: 75%;
+/* A full 16:9 picture; its figure, at 69 % of the width, stands in the middle of the column. */
+.painted .layer {
+  left: calc(50% - 0.69 * var(--pw));
+  width: var(--pw);
+  max-width: none;
+  object-position: top; /* the lettering's room is the first thing kept */
 }
 
+.painted {
+  --pw: max(178cqh, 100cqw);
+}
+
+/* Never larger than the file itself (725×638), or it goes soft. */
+.crew {
+  position: absolute;
+  left: 50%;
+  bottom: 16%;
+  width: auto;
+  height: 68%;
+  max-height: 638px;
+  transform: translateX(-50%);
+}
+
+/* A scrim under the words, only as tall as they need. Functional, not decoration. */
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(0deg, #080a0fee, transparent 80%);
+  background: linear-gradient(0deg, #080a0f 76px, #080a0fb0 150px, #080a0f00 38%);
 }
 
-.copy {
+/* The game's own lettering. It stands in the slanted column, so it follows the cut. */
+.name {
   position: absolute;
-  /* --copy-dx / --choose-dx are measured in HomeView.tsx to undo the skew's drift. */
-  margin-left: var(--copy-dx, 0px);
-  bottom: 125px;
-  left: 65px;
-  right: 25px;
+  top: 4%;
+  left: 0;
+  right: 0;
+  padding-right: max(0px, -2 * var(--out));
   opacity: 0;
   pointer-events: none;
-  transform: skewX(13deg) translateY(18px);
-  transition:
-    opacity 240ms ease-out,
-    transform 600ms var(--ease-settle);
+  transform: skewX(var(--slant));
+  transition: opacity 500ms ease;
 }
 
-/* The copy sits over live art, so it carries its own soft shadow for contrast. */
-.copy span,
-.lines {
-  text-shadow: 0 1px 12px #000c, 0 0 2px #000a;
-}
-
-.active .copy {
+.active .name {
   opacity: 1;
-  pointer-events: auto;
-  transform: skewX(13deg) translateY(0);
-  transition-delay: 240ms;
+  transition-delay: 200ms;
 }
 
-.panel:first-child .copy {
-  left: 235px;
-}
-
-.panel:last-child .copy {
-  right: 160px;
-}
-
-.solo .copy {
-  bottom: 140px;
-}
-
-.title {
-  margin: 22px 0 16px;
+.name h2 {
+  display: flex;
+  justify-content: center;
   font-family: var(--font-display);
-  font-size: clamp(48px, 6vw, 88px);
+  font-size: clamp(44px, 5.4cqw, 84px);
   font-weight: 700;
   letter-spacing: 0.035em;
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
-  text-shadow: 0 2px 24px #0008;
 }
 
-.lines {
-  max-width: 340px;
-  margin-bottom: 30px;
-  font-size: 16px;
-  line-height: 1.6;
-  color: #dde2e5;
+.name img {
+  width: auto;
+  max-width: 78%;
+  height: 18cqh;
+  object-fit: contain;
 }
 
+.name span {
+  text-shadow: 0 2px 24px #000b;
+}
+
+.more {
+  position: absolute;
+  bottom: 98px;
+  left: max(0px, 2 * var(--out));
+  right: 0;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: skewX(var(--slant)) translateY(10px);
+  transition:
+    opacity 300ms ease,
+    transform 600ms var(--ease-settle);
+}
+
+.active .more {
+  opacity: 1;
+  pointer-events: auto;
+  transform: skewX(var(--slant));
+  transition-delay: 300ms;
+}
+
+/* Name and tag stand at the foot of every column, lit or not. */
 .choose {
   position: absolute;
   bottom: 0;
   left: 0;
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 16px;
   width: 100%;
-  padding: 28px 35px;
-  text-align: left;
+  padding-left: max(0px, 2 * var(--out));
+  height: 76px;
   white-space: nowrap;
-  background: #0a0d1177;
-  border-top: 1px solid #ffffff36;
-  transition: background 0.4s, border-color 0.4s;
+  border-top: 1px solid #ffffff30;
+  transition: border-color 800ms ease;
+}
+
+.active .choose {
+  border-top-color: var(--accent);
 }
 
 .choose > * {
-  transform: skewX(13deg);
-  translate: var(--choose-dx, 0px) 0;
-}
-
-.panel:first-child .choose {
-  padding-left: 270px;
-}
-
-.choose span {
-  font-size: 11px;
-  color: #cbd2d5;
-  font-variant-numeric: tabular-nums;
+  transform: skewX(var(--slant));
 }
 
 .choose b {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: 19px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.choose em {
-  margin-left: 10px;
-  font-size: 24px;
-  font-style: normal;
-  color: var(--accent);
-}
-
-.active .choose {
-  background: #171512b3;
-  border-top-color: var(--accent);
-}
-
-.edge {
-  position: absolute;
-  top: 27px;
-  left: 5%;
-  font-size: 11px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #c5cbd1;
-  pointer-events: none;
+  transition: color 800ms ease;
 }
 
-@keyframes drift {
-  from {
-    translate: -0.8% 0.4%;
-  }
-  to {
-    translate: 0.8% -0.8%;
-  }
+.active .choose b {
+  color: #fff;
 }
 
-@media (max-width: 1000px) {
-  .panel.active {
-    flex: 3.5;
+/* From four games on, or in a narrow window, the name stands above the tag. */
+.columns[data-count="4"] .choose,
+.columns[data-count="5"] .choose,
+.columns[data-count="6"] .choose {
+  flex-direction: column;
+  gap: 5px;
+}
+
+@container (max-width: 1150px) {
+  .choose {
+    flex-direction: column;
+    gap: 5px;
   }
   .choose b {
-    display: none;
-  }
-  .active .choose b {
-    display: block;
-  }
-  .title {
-    font-size: 48px;
+    font-size: 16px;
   }
 }
 
-@media (max-width: 650px) {
-  .slashes {
-    gap: 2px;
-    width: calc(100% + 100px);
-    margin-left: -50px;
+/* Upright windows: the lit game on top, the others in a row beneath it. */
+@container (max-width: 760px) or (max-aspect-ratio: 9 / 10) {
+  .columns {
+    --row: clamp(96px, 23cqh, 170px);
+    --over: calc(var(--row) * 0.1155);
+    flex-wrap: wrap;
+    align-content: flex-start;
+    row-gap: 3px;
+    margin-left: 0;
+    width: 100%;
+    background: var(--deep);
   }
-  .solo {
-    width: calc(100% + 70px);
+  .column,
+  .column:first-child,
+  .column:last-child {
+    --out: 0px;
+    flex-basis: 0;
+    border-top: 3px solid var(--accent);
+    border-left: 3px solid var(--accent);
   }
-  .panel {
-    transform: skewX(-8deg);
+  .column {
+    height: var(--row);
+    transition: none;
   }
-  .panel.active {
-    flex: 7;
+  .column.active {
+    order: -1;
+    flex: 0 0 100%;
+    border: 0;
+    height: calc(100% - var(--row) - 3px);
+    transform: none;
+    animation: lit 500ms ease;
   }
-  .unskew {
-    inset: 0 -90px;
-    transform: skewX(8deg);
+  .active .picture {
+    inset: 0;
+    transform: none;
   }
-  .shade {
-    background: linear-gradient(0deg, #080a0ff7 0%, #080a0fd0 32%, transparent 70%);
+  .art {
+    width: max(90cqh, 124cqw);
+    margin-left: calc(-0.5 * max(90cqh, 124cqw));
   }
-  .crew,
-  .solo .crew {
-    --crew-left: -12%;
-    --crew-w: 125%;
-    --crew-bottom: 10%;
-    --crew-h: 85%;
+  .painted {
+    --pw: max(140cqh, 200cqw);
   }
-  .copy,
-  .panel:first-child .copy {
-    left: 27px;
-    right: 20px;
-    bottom: 95px;
-    transform: skewX(8deg) translateY(18px);
+  .painted:not(.active) {
+    --pw: calc(1.78 * 0.75 * max(250px, 56cqw));
   }
-  .panel:first-child .copy {
-    left: 110px;
+  .column:not(.active) .art {
+    --aw: max(250px, 56cqw);
+    /* The face, at half the picture's height, stands in the upper part of the row. */
+    top: calc(0.4 * var(--row) - 0.37 * var(--aw));
+    width: var(--aw);
+    height: calc(0.75 * var(--aw));
+    margin-left: calc(-0.5 * var(--aw));
+    filter: grayscale(1) brightness(0.62);
   }
-  .panel:last-child .copy {
-    right: 45px;
+  .crew {
+    bottom: 27%;
+    height: 56%;
   }
-  .active .copy {
-    transform: skewX(8deg) translateY(0);
+  .column:not(.active) .crew {
+    bottom: 12%;
+    height: 90%;
   }
-  .solo .copy {
-    bottom: 100px;
+  .name {
+    top: 3.5%;
   }
-  .title {
-    margin: 14px 0 12px;
-    font-size: 38px;
-    letter-spacing: 0.01em;
+  .name h2 {
+    font-size: 54px;
   }
-  .lines {
-    max-width: 230px;
-    margin-bottom: 22px;
-    font-size: 14px;
+  .name img {
+    height: 14cqh;
+  }
+  .active .name,
+  .active .more,
+  .active .choose > * {
+    transform: none;
+  }
+  .more {
+    bottom: 60px;
   }
   .choose {
-    gap: 10px;
-    min-height: 65px;
-    padding: 20px 12px;
+    height: 58px;
+    border-top: 0;
   }
-  .choose > * {
-    transform: skewX(8deg);
+  .active .choose {
+    flex-direction: row;
+    gap: 12px;
+    height: 54px;
   }
-  .panel:first-child .choose {
-    padding-left: 135px;
+  .choose b {
+    font-size: 15px;
+    letter-spacing: 0.06em;
   }
-  .choose b,
-  .active .choose b {
+  .column:not(.active) .choose {
+    background: linear-gradient(0deg, #080a0fe6 30%, #080a0f00);
+  }
+  .shade {
+    background: linear-gradient(0deg, #080a0f 54px, #080a0fa0 100px, #080a0f00 190px);
+  }
+  .column:not(.active) .shade {
     display: none;
   }
-  .choose em {
-    margin: 0;
-    font-size: 18px;
-  }
-  .edge {
-    top: 20px;
-    left: 6%;
-    max-width: 210px;
-    font-size: 9px;
-    line-height: 1.8;
+  .column:not(.active) .choose {
+    height: 74px;
+    padding-top: 14px;
   }
 }
 
-@media (max-height: 650px) {
-  .edge {
+@keyframes lit {
+  from {
+    opacity: 0.35;
+  }
+}
+
+/* Too many for their names on a phone: the pictures speak, the names are read out. */
+@container (max-width: 760px) or (max-aspect-ratio: 9 / 10) {
+  .columns[data-count="5"] .column:not(.active) .choose > *,
+  .columns[data-count="6"] .column:not(.active) .choose > * {
     display: none;
+  }
+}
+
+/* A phone held sideways has room for the picture and the bar, and the bar already says the name. */
+@container (max-height: 330px) {
+  .name,
+  .more {
+    display: none;
+  }
+  .choose {
+    flex-direction: row;
+    gap: 12px;
+    height: 48px;
+  }
+  .shade {
+    background: linear-gradient(0deg, #080a0f 48px, transparent 48px);
+  }
+  /* No lettering here, so the picture shows the face instead of the room above it. */
+  .painted .layer {
+    object-position: 0 46%;
+  }
+  .crew {
+    bottom: 48px;
+    height: calc(100% - 56px);
   }
 }

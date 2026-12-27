@@ -11,7 +11,7 @@ export default function Terms() {
       <main className={styles.page} id="top">
         <div className={styles.container}>
           <h1>Terms of Service</h1>
-          <p className={styles.lastUpdated}>Last Updated: 14 September, 2026</p>
+          <p className={styles.lastUpdated}>Last Updated: 25 December, 2026</p>
 
           <section>
             <h2>1. Acceptance of Terms</h2>
@@ -123,6 +123,15 @@ export default function Terms() {
                 described in Section 1.
               </li>
             </ul>
+            <h3>6.3 Subscriptions</h3>
+            <p>
+              Some games offer a subscription. It is sold by the App Store
+              or Google Play, which show the price and period before you buy, take the payment and
+              renew it automatically until you cancel. You can cancel at any time in your store
+              account; it then runs to the end of the period already paid for. If a free trial is
+              offered, it becomes a paid subscription unless you cancel before it ends. Refunds are
+              requested from the store. What comes with the subscription is available while it runs.
+            </p>
           </section>
 
           <section>
@@ -212,8 +221,7 @@ export default function Terms() {
             <p>
               We would much rather sort a problem out directly. Please write to us at the address
               in section 16 before starting formal proceedings — most things are resolved that
-              way. Consumers in the European Union may also use the European Commission&rsquo;s
-              online dispute resolution platform.
+              way.
             </p>
           </section>
 

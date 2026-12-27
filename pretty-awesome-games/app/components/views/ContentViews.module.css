@@ -63,6 +63,16 @@
   transition: transform 0.7s var(--ease-settle);
 }
 
+.cardArt .cardScene {
+  object-fit: cover;
+  object-position: 74% 40%;
+}
+
+.cardTag {
+  min-height: 25px;
+  margin: 14px 0 -8px;
+}
+
 .card:hover .cardArt img {
   transform: scale(1.08);
 }
@@ -169,141 +179,6 @@
 
 .facts dt {
   color: var(--ink-dim);
-}
-
-/* ---------- Press ---------- */
-
-.pressLayout {
-  display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 55px;
-  max-width: 1300px;
-}
-
-.index {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-self: start;
-  padding-top: 12px;
-  background: var(--surface);
-  font-size: 14px;
-  color: #b9c1c7;
-}
-
-.index a {
-  padding: 5px 0;
-  transition: color 0.25s;
-}
-
-.index a:hover {
-  color: var(--accent-hover);
-}
-
-.pressBody > section {
-  margin-bottom: 52px;
-  scroll-margin-top: 24px;
-}
-
-.pressGame + .pressGame {
-  margin-top: 44px;
-}
-
-.sectionLabel {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding-bottom: 17px;
-  border-bottom: 1px solid var(--rule);
-}
-
-.sectionLabel > span:first-child {
-  font-size: 12px;
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.sectionLabel h2,
-.sectionLabel h3 {
-  font-size: 32px;
-}
-
-.status {
-  margin-left: auto;
-  font-size: 11px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: #d3a488;
-}
-
-.summary {
-  max-width: 680px;
-  margin: 22px 0 10px;
-  font-size: 17px;
-  line-height: 1.75;
-  color: var(--ink-body);
-}
-
-.assets {
-  margin-top: 24px;
-}
-
-.assetsTitle {
-  margin-bottom: 12px;
-  font-size: 22px;
-}
-
-.assetGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-}
-
-.assetGrid img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  background: #08090a;
-  border: 1px solid #ffffff14;
-  transition: border-color 0.3s;
-}
-
-.assetGrid a:hover img {
-  border-color: var(--accent);
-}
-
-.assetGrid a > span {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 0;
-  font-size: 14px;
-}
-
-.assetGrid b,
-.downloads span {
-  font-size: 12px;
-  font-weight: 500;
-  color: #d0ad94;
-  white-space: nowrap;
-}
-
-.downloads a {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--rule);
-  font-size: 15px;
-  transition: color 0.25s;
-}
-
-.downloads a:hover {
-  color: var(--accent-hover);
 }
 
 /* ---------- Contact ---------- */
@@ -465,10 +340,6 @@
   .catalog {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .pressLayout {
-    grid-template-columns: 145px minmax(0, 1fr);
-    gap: 30px;
-  }
   .audiences {
     gap: 20px;
   }
@@ -479,8 +350,7 @@
     font-size: 44px;
   }
   .lede,
-  .prose p,
-  .summary {
+  .prose p {
     font-size: 16px;
   }
   .catalog,
@@ -500,32 +370,10 @@
   .prose h2 {
     font-size: 28px;
   }
-  .pressLayout {
-    display: block;
-  }
-  .index {
-    position: static;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 6px 20px;
-    padding: 0 0 22px;
-    font-size: 13px;
-  }
-  .sectionLabel {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .sectionLabel h2,
-  .sectionLabel h3 {
-    font-size: 28px;
-  }
   .facts > div {
     grid-template-columns: 100px minmax(0, 1fr);
     gap: 12px;
     font-size: 14px;
-  }
-  .assetGrid {
-    grid-template-columns: 1fr;
   }
   .email {
     max-width: 100%;

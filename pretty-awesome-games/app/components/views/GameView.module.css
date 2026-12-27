@@ -85,9 +85,15 @@
   max-width: 410px;
 }
 
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .platform {
   display: inline-block;
-  padding: 3px 14px;
+  padding: 4px 14px;
   background: #e6e8e9;
   color: #15191c;
   font-size: 11px;
@@ -103,6 +109,14 @@
   letter-spacing: 0.075em;
   line-height: 1.1;
   text-transform: uppercase;
+}
+
+/* The Latin spelling of a title in another script, on its own line. */
+.title small {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.52em;
+  letter-spacing: 0.05em;
 }
 
 .tagline {
@@ -398,5 +412,116 @@
   }
   .back > span {
     font-size: 36px;
+  }
+}
+
+/*
+ * `art.scene`: world and characters are two layers of one full picture (16:9,
+ * the figure at 69 % of the width), laid over the whole page like any other
+ * world. No sheet, no cut: the owner wants every game page built the same way.
+ */
+.painted .world,
+.painted .crew {
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  max-width: none;
+  max-height: none;
+  opacity: 1;
+}
+
+.painted .world {
+  background-position: 72% 40%;
+}
+
+.painted .crew {
+  object-fit: cover;
+  object-position: 72% 40%;
+  /* Exactly like the world: the two are one picture, only the ambience between them moves on its own. */
+  translate: calc(var(--mx) * -14px) calc(var(--my) * -9px);
+  animation: world-drift 38s ease-in-out infinite alternate;
+}
+
+.painted .shade {
+  background: linear-gradient(90deg, var(--night-solid) 0%, var(--night-most) 28%, var(--night-half) 42%, transparent 58%);
+}
+
+.painted {
+  --night: #120d10;
+  --night-solid: color-mix(in srgb, var(--night) 95%, transparent);
+  --night-most: color-mix(in srgb, var(--night) 88%, transparent);
+  --night-half: color-mix(in srgb, var(--night) 45%, transparent);
+  background: var(--night);
+}
+
+/* The two buttons lie on a bright, busy part of the picture: each on a plate of the page's dark. */
+.painted .back,
+.painted .motion {
+  background: color-mix(in srgb, var(--night) 84%, transparent);
+}
+
+.painted .back {
+  padding: 2px 12px 12px;
+}
+
+.painted .motion {
+  min-height: 0;
+  padding: 7px 12px;
+}
+
+/* On a phone or an upright tablet the picture stands on top and runs out into the page's own dark, with the facts below. */
+@media (max-width: 650px), (max-aspect-ratio: 9 / 10) {
+  .painted .world,
+  .painted .crew {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 54%;
+  }
+  .painted .world {
+    background-position: 70% 50%;
+  }
+  .painted .crew {
+    object-position: 70% 50%;
+  }
+  .painted .shade {
+    background: linear-gradient(180deg, transparent 30%, var(--night) 53%);
+  }
+  .painted .scroll {
+    padding-top: 44vh;
+  }
+  .painted .info {
+    max-width: none;
+  }
+  .painted .back {
+    top: 14px;
+    right: 6%;
+    flex-direction: row;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+  }
+  .painted .back > span {
+    font-size: 36px;
+  }
+  .painted .motion {
+    top: 21px;
+    right: auto;
+    bottom: auto;
+    left: 7%;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 651px) {
+  .painted .back {
+    padding: 0 12px;
+  }
+  .painted .shade {
+    background: linear-gradient(90deg, var(--night-solid) 0%, var(--night-most) 46%, transparent 72%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game .motion {
+    display: none;
   }
 }

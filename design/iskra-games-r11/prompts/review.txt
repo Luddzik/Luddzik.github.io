@@ -1,0 +1,7 @@
+You are a strict art director and web designer. The owner wants the front page of ISKRA Games to show its games the way the reference studio does. Attached: page-reference.png and page-reference-left.png (reference, finished, and with another column pointed at), opening-reference.png (its first 7 seconds, a frame every quarter second), page-ours.png and opening-ours.png (ours), ginger-*.png and siamese-*.png (our two cat games' real artwork; new key art is being painted now and is not your task). The code: pretty-awesome-games/app/components/views/HomeView.tsx and HomeView.module.css, components/Shell.tsx and the header. Read only; change nothing.
+Our own identity stays: ISKRA wordmark, Barlow type, near-black, the 13 degree cut, orange as an accent. Every game must carry "Coming soon". We have three games now, room for six.
+Answer in at most 500 words:
+1. OPENING: what exactly happens in the reference, in order with times, and what ours does wrong. The sequence you would build for us, with times (total under 3 seconds until everything can be used).
+2. FINISHED PAGE: the most important differences in composition, crop, scale of the lettering, contrast, lines, header, foot, buttons, with numbers (percent of the page's height or width). What to remove.
+3. PHONE: the same, briefly.
+4. The five changes that matter most, in order, each precise enough to be built without asking.

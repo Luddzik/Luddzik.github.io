@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "framer-motion"
 import { AMBIENCE } from "../ambience"
 import type { Game } from "../../lib/games"
+import ComingSoon from "./ComingSoon"
 import styles from "./GameView.module.css"
 
 /**
@@ -60,7 +61,10 @@ const GameView: React.FC<{ game: Game; active: boolean }> = ({ game, active }) =
   const platform = game.meta.find((item) => item.label === "Platform")?.value
 
   return (
-    <div className={`${styles.game} ${paused || !active ? styles.paused : ""}`}>
+    <div
+      className={`${styles.game} ${game.art.scene ? styles.painted : ""} ${paused || !active ? styles.paused : ""}`}
+      style={game.art.night ? ({ "--night": game.art.night } as React.CSSProperties) : undefined}
+    >
       <div ref={sceneRef} className={styles.scene} aria-hidden="true" data-scene="">
         <div className={styles.world} style={{ backgroundImage: `url(${game.art.world})` }} />
         {Ambience && <Ambience className={styles.smoke} active={active} paused={paused} />}
@@ -70,14 +74,20 @@ const GameView: React.FC<{ game: Game; active: boolean }> = ({ game, active }) =
 
       <div className={styles.scroll}>
         <div className={styles.info} data-tgroup="">
-          {platform && <span className={styles.platform}>{platform}</span>}
-          <h1 className={styles.title}>{game.title}</h1>
+          <div className={styles.tags}>
+            <ComingSoon game={game} />
+            {platform && <span className={styles.platform}>{platform}</span>}
+          </div>
+          <h1 className={styles.title}>
+            {game.title}
+            {game.latinTitle && <small>({game.latinTitle})</small>}
+          </h1>
           <p className={styles.tagline}>{game.tagline}</p>
           <p className={styles.description}>{game.description}</p>
 
           <dl className={styles.meta}>
             {game.meta
-              .filter((item) => item.label !== "Platform")
+              .filter((item) => item.label !== "Platform" && !(game.comingSoon && item.label === "Status"))
               .map((item) => (
                 <div key={item.label}>
                   <dt>{item.label}</dt>
@@ -102,7 +112,7 @@ const GameView: React.FC<{ game: Game; active: boolean }> = ({ game, active }) =
                 {game.store.label} <span aria-hidden="true">↗</span>
               </a>
             )}
-            <a href="#press">
+            <a href={`#press-${game.slug}`}>
               Press &amp; media <span aria-hidden="true">↗</span>
             </a>
           </div>
@@ -114,17 +124,16 @@ const GameView: React.FC<{ game: Game; active: boolean }> = ({ game, active }) =
         <span aria-hidden="true">×</span>Back
       </a>
 
-      {!reduceMotion && (
-        <button
-          type="button"
-          className={styles.motion}
-          aria-pressed={paused}
-          onClick={() => setPaused((value) => !value)}
-          data-tgroup=""
-        >
-          {paused ? "Play background" : "Pause background"}
-        </button>
-      )}
+      {/* Always drawn, hidden by CSS under reduced motion: the server cannot know the setting. */}
+      <button
+        type="button"
+        className={styles.motion}
+        aria-pressed={paused}
+        onClick={() => setPaused((value) => !value)}
+        data-tgroup=""
+      >
+        {paused ? "Play background" : "Pause background"}
+      </button>
     </div>
   )
 }

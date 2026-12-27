@@ -9,3 +9,10 @@
   height: 100%;
   pointer-events: none;
 }
+
+/* Hidden, not left out: the server cannot know the visitor's setting, and leaving it out makes React rebuild the page. */
+@media (prefers-reduced-motion: reduce) {
+  .canvas {
+    display: none;
+  }
+}

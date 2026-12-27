@@ -1,0 +1,362 @@
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 60px;
+  margin-bottom: 34px;
+}
+
+.enquiries {
+  display: grid;
+  gap: 6px;
+  flex: none;
+  padding-bottom: 5px;
+  font-size: 14px;
+  color: var(--ink-dim);
+}
+
+.enquiries a {
+  color: var(--ink);
+  font-size: 17px;
+}
+
+/* ---------- One row ---------- */
+
+.folds {
+  border-top: 1px solid var(--rule);
+}
+
+.fold {
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr) auto 44px;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  padding: 14px 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.picture {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 84px;
+  overflow: hidden;
+  background: #08090a;
+  clip-path: polygon(19px 0, 100% 0, calc(100% - 19px) 100%, 0 100%);
+}
+
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.75);
+  transition: filter 0.4s;
+}
+
+/* Close enough to see the face. */
+.picture .scene {
+  width: 185%;
+  max-width: none;
+  height: 185%;
+  left: -78%;
+  top: -34%;
+}
+
+.picture .crew {
+  object-fit: contain;
+}
+
+.row:hover .picture img,
+.open .picture img {
+  filter: none;
+}
+
+.name {
+  display: grid;
+  gap: 5px;
+}
+
+.name b {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+  transition: color 0.25s;
+}
+
+/* The Latin spelling moves to the next line as a whole. */
+.name i {
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.row:hover b {
+  color: var(--accent-hover);
+}
+
+.name span {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-dim);
+}
+
+/* A plus that turns into a minus. */
+.sign {
+  position: relative;
+  justify-self: center;
+  width: 18px;
+  height: 18px;
+}
+
+.sign::before,
+.sign::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 18px;
+  height: 2px;
+  background: var(--accent);
+  transition: transform 0.35s var(--ease-settle);
+}
+
+.sign::after {
+  transform: rotate(90deg);
+}
+
+.open .sign::after {
+  transform: rotate(0deg);
+}
+
+/* ---------- What is inside ---------- */
+
+.body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s var(--ease-settle),
+    visibility 0s 0.45s;
+}
+
+.open .body {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.instant .body {
+  transition: none;
+}
+
+.body > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.inside {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  align-items: start;
+  gap: 48px;
+  padding: 18px 0 44px;
+}
+
+/* The folding edge cuts off anything outside it. */
+.inside a:focus-visible {
+  outline-offset: -2px;
+}
+
+.text {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-body);
+}
+
+.facts {
+  margin: 20px 0;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  padding: 6px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.facts dt {
+  color: var(--ink-dim);
+}
+
+.links a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-top: 1px solid #ffffff1c;
+  font-size: 15px;
+  transition: color 0.25s;
+}
+
+.links a:hover,
+.shots a:hover,
+.logos a:hover {
+  color: var(--accent-hover);
+}
+
+.links span,
+.shots b,
+.formats {
+  font-size: 12px;
+  font-weight: 500;
+  color: #d0ad94;
+  white-space: nowrap;
+}
+
+.shots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.shots[data-few] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The key art, across the whole width; the screenshots follow under it. */
+.shots > a:first-child {
+  grid-column: 1 / -1;
+}
+
+.shots img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #08090a;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: outline-color 0.3s;
+}
+
+.shots a:hover img {
+  outline-color: var(--accent);
+}
+
+.shots a > span,
+.logos div > span:last-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 9px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.formats {
+  display: flex;
+  flex: none;
+  gap: 16px;
+}
+
+.logos {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.logos div > span:first-child {
+  display: grid;
+  place-items: center;
+  height: 170px;
+}
+
+.logos img {
+  width: 210px;
+}
+
+.dark {
+  background: #08090a;
+}
+
+.paper {
+  background: #ecebe8;
+}
+
+@media (max-width: 1000px) {
+  .inside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+}
+
+@media (max-width: 650px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .row {
+    grid-template-columns: 92px minmax(0, 1fr) 24px;
+    gap: 14px;
+    padding: 12px 0;
+  }
+  .picture {
+    height: 66px;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  }
+  .tag {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: -6px;
+  }
+  .tag:empty {
+    display: none;
+  }
+  .picture,
+  .sign {
+    grid-row: 1 / span 2;
+  }
+  .tag:empty ~ .sign {
+    grid-row: 1;
+  }
+  .sign {
+    grid-column: 3;
+  }
+  .name b {
+    font-size: 23px;
+  }
+  .name span {
+    font-size: 13px;
+  }
+  .inside {
+    padding-bottom: 32px;
+  }
+  .shots,
+  .logos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+  .logos div > span:first-child {
+    height: 96px;
+  }
+  .logos img {
+    width: 74%;
+  }
+  .logos div > span:last-child {
+    flex-direction: column;
+  }
+}

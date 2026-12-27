@@ -1,5 +1,7 @@
 import type React from "react"
 import NeuroShiftAmbience from "./NeuroShiftAmbience"
+import SlipField from "./SlipField"
+import SukNakTobAmbience from "./SukNakTobAmbience"
 import type { AmbienceProps } from "./types"
 
 /**
@@ -15,6 +17,8 @@ import type { AmbienceProps } from "./types"
  */
 export const AMBIENCE: Record<string, React.ComponentType<AmbienceProps>> = {
   neuroshift: NeuroShiftAmbience,
+  "suk-nak-tob": SukNakTobAmbience,
+  "suk-nak-mua": SlipField,
 }
 
 export type { AmbienceProps }

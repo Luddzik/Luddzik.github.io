@@ -273,8 +273,6 @@ const SmokeField: React.FC<SmokeFieldProps> = ({
     return () => document.removeEventListener("visibilitychange", sync)
   }, [active, paused, reduceMotion, tintKey])
 
-  if (reduceMotion) return null
-
   return <canvas ref={canvasRef} className={`${styles.canvas} ${className ?? ""}`} aria-hidden="true" />
 }
 

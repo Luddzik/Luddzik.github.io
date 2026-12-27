@@ -63,7 +63,8 @@ The released mobile games are gone — delisted, not merely "no longer the story
 
 | Project | What it is | Platform | Status | Show on site? |
 |---|---|---|---|---|
-| **NEUROSHIFT** | Turn-based squad-tactics roguelite. Offline single-player, Unity 6 + URP. Renamed from ECIO Reborn on 2026-09-14 (**ECIO** stays the internal code name); it was KILLFRAME for one day. | Steam (PC) — page not live yet; free demo on itch | In development | **Yes — the only entry** |
+| **NEUROSHIFT** | Turn-based squad-tactics roguelite. Offline single-player, Unity 6 + URP. Renamed from ECIO Reborn on 2026-09-14 (**ECIO** stays the internal code name); it was KILLFRAME for one day. | Steam (PC) — page not live yet; free demo on itch | In development | **Yes** |
+| **ศึกนักตอบ** (Suk Nak Tob) | Thai survey guessing game with a ginger cat, rebuilt from the old mobile game. Online. Unity. | iPhone, Android; Thailand | In development, stores not live yet | **Yes, added 2026-12-25** |
 | **Most Said** | Family Feud–style survey guessing game. Phaser 3. | — | **Cancelled** | **NO — removed 2026-09-14** |
 | **Echoes of Stone** | Cozy restoration sim, formerly "Cozy Ruins". Unity URP, Steam EA → PS5. | — | In development | **NO — hide entirely** |
 

@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Barlow, Barlow_Condensed } from "next/font/google"
+import { Barlow, Barlow_Condensed, Kanit } from "next/font/google"
 import { SITE_URL, STUDIO_NAME } from "./lib/brand"
 import "./globals.css"
 
@@ -18,8 +18,16 @@ const barlow = Barlow({
   variable: "--font-barlow",
 })
 
+/** Thai letters, which Barlow lacks. Fetched only by pages that show some. */
+const kanit = Kanit({
+  subsets: ["thai"],
+  weight: ["400", "600"],
+  variable: "--font-kanit",
+  preload: false,
+})
+
 const DESCRIPTION =
-  "Iskra Games is an independent game studio in Poland, building games for PC."
+  "Iskra Games is an independent game studio in Poland, building games for PC and mobile."
 
 export const metadata: Metadata = {
   /*
@@ -73,13 +81,13 @@ export const viewport: Viewport = {
 
 /*
  * Runs before first paint, home page only. If the entrance is going to play
- * (first visit this session, no deep link, motion allowed) it hides the frame,
+ * (every load of the front page; no deep link, motion allowed) it hides the frame,
  * so the finished page doesn't flash up and then get re-hidden by the intro.
  * On a deep link (`/#press`) it hides the views instead, so the home page
  * doesn't flash before the linked view takes over. The timer is the safety net
  * in case the app never boots.
  */
-const BOOT_GATE = `try{var d=document.documentElement,h=location.hash;if(location.pathname==="/"){if(h&&h!=="#home"){d.setAttribute("data-route-pending","")}else if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&sessionStorage.getItem("iskra-entered")!=="1"){d.setAttribute("data-intro","")}setTimeout(function(){d.removeAttribute("data-intro");d.removeAttribute("data-route-pending")},4000)}}catch(e){}`
+const BOOT_GATE = `try{var d=document.documentElement,h=location.hash;if(location.pathname==="/"){if(h&&h!=="#home"){d.setAttribute("data-route-pending","")}else if(!matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-intro","")}setTimeout(function(){d.removeAttribute("data-intro");d.removeAttribute("data-route-pending")},4000)}}catch(e){}`
 
 interface RootLayoutProps {
   children: React.ReactNode
@@ -96,7 +104,7 @@ const RootLayout: React.FC<RootLayoutProps> = ({ children }) => {
   return (
     <html
       lang="en"
-      className={`${barlowCondensed.variable} ${barlow.variable}`}
+      className={`${barlowCondensed.variable} ${barlow.variable} ${kanit.variable}`}
       suppressHydrationWarning
     >
       <head>

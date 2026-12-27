@@ -5,7 +5,7 @@ Based in: Poland
 Genre: Turn-based squad-tactics roguelite
 Platform: PC (Steam)
 Mode: Offline single player
-Status: In development
+Status: Coming soon
 Steam: https://store.steampowered.com/app/5451690/NEUROSHIFT/
 Trailer: https://youtu.be/crmBUCCD96g
 Contact: contact@iskragames.com

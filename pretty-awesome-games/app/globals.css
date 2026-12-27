@@ -36,8 +36,8 @@
    * Barlow Condensed for titles and navigation — technical, game-menu caps.
    * Barlow for everything you read. Both load latin-ext for Polish diacritics.
    */
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", Arial, sans-serif;
-  --font-ui: var(--font-barlow), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-kanit), "Arial Narrow", Arial, sans-serif;
+  --font-ui: var(--font-barlow), var(--font-kanit), Arial, Helvetica, sans-serif;
 }
 
 @media (max-width: 1000px) {

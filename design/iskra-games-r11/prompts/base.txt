@@ -1,0 +1,13 @@
+You paint key art for the front page of ISKRA Games' website. page-reference.png is the owner's reference for LAYOUT only (another studio): tall slanted columns over the full height of the page, one in colour, the others black and white; figures are large and boldly cropped by the column, and the game's lettering is laid across the picture. Take nothing of its art or characters.
+The owner rejected our last pictures: "I don't like the cats in the middle, they don't feel accurate with the game." They were newly drawn cats sitting small in the middle of an empty peach field. So:
+1. THE CAT IS THE GAME'S OWN CAT. The attached files are the original drawings from the game. Same head shape, ears, half-closed eyes looking to the side, tiny flat mouth, markings, whiskers, line weight, colours. Where an original file fits, use that drawing itself, enlarged and extended; do not redesign it. Put your result beside the original and compare before you accept it.
+2. NOT a mascot standing in the middle of emptiness. A poster: the cat is huge, cropped by the edges of the column, off the axis, with solid blocks of colour, as in ginger-store.png.
+FORMAT: one picture, landscape 2000 x 1500, edge to edge, no border. It is seen through a slanted column: only the middle 900 pixels of the width when lit, the middle 500 when not, and on a phone the middle 1100. Left and right the same world goes on.
+ - top 9 percent: calm, the site's menu lies over it;
+ - face and eyes between 18 and 52 percent of the height, inside the middle 700 pixels;
+ - from 56 to 78 percent, in the middle 700 pixels: one calm, flat, single-coloured area, where the game's lettering is laid later. Paint NO letters and no numbers anywhere;
+ - the lowest 12 percent: calm and rather dark.
+STYLE: exactly the game's: flat colours, hand-inked slightly broken dark lines, worn stamped texture. Depth by size, overlap and big shapes. NEVER: gradients, glow, 3D, clay, glass, confetti, speech bubbles, people, a limb with a visible cut end, the other game's cat, letters.
+Look at your result also cropped to the middle 500 pixels and in dark black and white: it must read in a second. Up to three tries. Write only into design/iskra-games-r11/ (file name below). Do not touch the site's code. End with one line: any fault left.
+
+THE PICTURE:

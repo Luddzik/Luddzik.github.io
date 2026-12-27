@@ -12,9 +12,9 @@ import {
   ContactView,
   GameplayView,
   GamesIndexView,
-  PressView,
 } from "./views/ContentViews"
-import { games } from "../lib/games"
+import PressView from "./views/PressView"
+import { fullTitle, games } from "../lib/games"
 import { inert } from "../lib/inert"
 import { navSection, parseRoute, routeKey, routeTitle, type Route } from "../lib/routes"
 import styles from "./Shell.module.css"
@@ -34,7 +34,7 @@ const VIEWS: ViewDef[] = [
   { key: "contact", label: "Contact", kind: "content", render: () => <ContactView /> },
   ...games.map<ViewDef>((game) => ({
     key: `game:${game.slug}`,
-    label: game.title,
+    label: fullTitle(game),
     kind: "game",
     render: (a) => <GameView game={game} active={a} />,
   })),
@@ -42,14 +42,13 @@ const VIEWS: ViewDef[] = [
     .filter((game) => game.footage)
     .map<ViewDef>((game) => ({
       key: `gameplay:${game.slug}`,
-      label: `${game.title} gameplay`,
+      label: `${fullTitle(game)} gameplay`,
       kind: "content",
       render: (a) => <GameplayView game={game} active={a} />,
     })),
 ]
 
 const EASE = "cubic-bezier(.22,.61,.36,1)"
-const SESSION_KEY = "iskra-entered"
 
 const HOME: Route = { kind: "section", section: "home" }
 
@@ -66,10 +65,10 @@ const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)"
  * the new arrives late — so paragraphs never sit superimposed mid-fade. Rapid
  * clicks always settle on the latest route.
  *
- * The first visit of a session opens with the entrance: the wordmark is
+ * Every load of the front page opens with the entrance (owner): the wordmark is
  * drawn, a diagonal cut opens into the real home page (not a loading image),
  * and the mark flies up into the header. Skippable, and absent under reduced
- * motion, on deep links and on repeat visits.
+ * motion and on deep links.
  */
 const Shell: React.FC = () => {
   const [route, setRoute] = useState<Route>(HOME)
@@ -208,11 +207,6 @@ const Shell: React.FC = () => {
     document.documentElement.removeAttribute("data-route-pending")
     /* The inline script in layout.tsx already decided; its flag is the source of truth. */
     if (document.documentElement.hasAttribute("data-intro")) setIntro(true)
-    try {
-      sessionStorage.setItem(SESSION_KEY, "1")
-    } catch {
-      /* Private mode — the intro will simply play again next time. */
-    }
   }, [go])
 
   /* Build the entrance once its overlay is in the DOM, then release the hidden frame. */
@@ -324,8 +318,10 @@ const Shell: React.FC = () => {
         document.querySelectorAll("video").forEach((video) => video.pause())
       }
     }
+    /* Only a new width: on a phone the address bar sliding in or out changes the height. */
+    const width = window.innerWidth
     const onResize = () => {
-      if (intro) finishIntro()
+      if (intro && window.innerWidth !== width) finishIntro()
     }
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
     const onMotion = () => finishIntro()

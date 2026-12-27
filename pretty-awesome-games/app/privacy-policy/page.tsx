@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       <main className={styles.page} id="top">
         <div className={styles.container}>
           <h1>Privacy Policy</h1>
-          <p className={styles.lastUpdated}>Last Updated: 17 November, 2026</p>
+          <p className={styles.lastUpdated}>Last Updated: 27 December, 2026</p>
 
           <p className={styles.intro}>Thank you for playing our games!</p>
 
@@ -30,14 +30,16 @@ export default function PrivacyPolicy() {
           <section>
             <h2>1. Information We Collect</h2>
             <p>
-              We collect very little, because there is very little to collect. Our games are
-              single-player and run offline; this website is a set of static pages. We do not
-              sell your personal information, and we have never done so.
+              What we collect depends on what a game does, not on its name, so this policy describes
+              it by feature. Games that run offline send us nothing (section 1a). Games played online
+              need some information to work (sections 1b to 1d). This website is a set of static pages.
+              We do not sell your personal information for money, and we have never done so. The ads in
+              our phone games can be based on data about your device; see section 1b.
             </p>
 
-            <h3>a. Inside our games</h3>
+            <h3 id="offline-games">a. Games that run offline</h3>
             <p>
-              Our games have <strong>no account and no password</strong>, no advertising, and no
+              These games have <strong>no account and no password</strong>, no advertising, and no
               analytics, telemetry or crash-reporting software of our own. Nothing you do in a
               game is sent to us.
             </p>
@@ -46,9 +48,145 @@ export default function PrivacyPolicy() {
               deleting it deletes the data, and we never receive a copy.
             </p>
 
-            <h3>b. Mixed reality apps on Meta Quest</h3>
+            <h3 id="online-games">b. Games played online</h3>
             <p>
-              Our mixed reality apps, such as Clearbox, use a few headset features while they
+              These games are played with other people over the internet. Your progress is kept on a
+              server, and other players can see part of what you do. This section applies to all of
+              them; section 1c adds what depends on the features a game has.
+            </p>
+            <ul>
+              <li>
+                <strong>How the game recognises you.</strong> If you play without an account: by an identifier of your device, or one the game makes up. With an account: by the way you chose to sign in, which can be an email address and password, or LINE, Google or Apple where the game offers them. Those services can tell us your name, picture and email address. We use this only to find your progress again. Passwords are kept by our server provider, and we cannot read them.
+              </li>
+              <li>
+                <strong>Your player.</strong> The name and look you choose, your progress and results, what you have used, earned or bought, and the time of your last visits.
+              </li>
+              <li>
+                <strong>Matches.</strong> To play together, your game sends your player number, name, look, points and what you do in the match to our matchmaking provider, which passes it on to the other players. Your phones connect to its servers and not directly to each other, so other players do not get your IP address.
+              </li>
+              <li>
+                <strong>Purchases.</strong> Apple or Google handles the payment. We receive the receipt and what was bought, never your card details.
+              </li>
+              <li>
+                <strong>Reports.</strong> If you report another player, or are reported, we keep the player numbers of both and the date. Section 1c says what happens then.
+              </li>
+              <li>
+                <strong>Technical data.</strong> Our providers process your IP address, an approximate location derived from it, your device type and the time you signed in. If something goes wrong on our server, the error is noted with your player number.
+              </li>
+            </ul>
+            <p>
+              <strong>What other players see.</strong> Your name, your look, your points, and what
+              you write, draw or send during a match. In a private room, everybody who has the room
+              code can come in, so share it only with people you want to play with. Do not use your
+              full name as your player name, and do not write anything private in a game. Other
+              players can take a picture of their screen or share a result; we have no control over
+              that.
+            </p>
+            <p>
+              <strong>Bad words.</strong> Names, and in some games what you write, are checked automatically against
+              a list, and what is on it is replaced with ***. Nobody reads along.
+            </p>
+            <p>
+              <strong>Ads.</strong> Free games can show ads through Google AdMob, which may pass requests
+              to partners such as Unity Ads. They can use your device&rsquo;s advertising identifier
+              and IP address to choose ads and measure them. Where the law or your phone requires it,
+              you are asked first. You can change your choice in your phone&rsquo;s settings, or in the
+              game under Settings where that option is offered. Where a game sells
+              a version or subscription without ads, you see none while you have it.
+            </p>
+            <p>
+              <strong>Who runs what.</strong> Which of these are involved depends on the game. Player data is kept by Microsoft (Azure PlayFab, and
+              Azure servers in Southeast Asia). Matches run over Photon, by Exit Games in Germany, on
+              its servers in Asia. Google provides AdMob, Google sign-in and Firebase.
+              LINE and Apple are involved if you sign in with them. Their policies:{" "}
+              <a href="https://privacy.microsoft.com/privacystatement" rel="noopener noreferrer" target="_blank">
+                Microsoft
+              </a>
+              ,{" "}
+              <a href="https://www.photonengine.com/terms/privacyandcookiepolicy" rel="noopener noreferrer" target="_blank">
+                Photon
+              </a>
+              ,{" "}
+              <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">
+                Google
+              </a>
+              ,{" "}
+              <a href="https://line.me/en/terms/policy/" rel="noopener noreferrer" target="_blank">
+                LINE
+              </a>
+              ,{" "}
+              <a href="https://www.apple.com/legal/privacy/" rel="noopener noreferrer" target="_blank">
+                Apple
+              </a>{" "}
+              and{" "}
+              <a href="https://unity.com/legal/privacy-policy" rel="noopener noreferrer" target="_blank">
+                Unity
+              </a>
+              .
+            </p>
+
+            <h3 id="features">c. What depends on the game&rsquo;s features</h3>
+            <p>Each of these applies only if the game you play has it.</p>
+            <ul>
+              <li>
+                <strong>Rankings.</strong> The players with the most points are listed with name and points, and every player can see that list.
+              </li>
+              <li>
+                <strong>Rewards and invitations.</strong> We note the days you played and what you received for it, and who invited you.
+              </li>
+              <li>
+                <strong>What you write.</strong> Answers you write for other players go through our server, where bad words, links and phone numbers are replaced with ***. The server does not keep them. They are shown to the players of that match, and your name can be shown with them.
+              </li>
+              <li>
+                <strong>Drawings and stickers.</strong> They are shown to the players of that match and are not kept afterwards.
+              </li>
+              <li>
+                <strong>Votes.</strong> The players of a match can see how many votes each answer received.
+              </li>
+              <li>
+                <strong>Suggestions.</strong> If the game refuses an answer and you tell us it should count, we receive that word, the question and your player number.
+              </li>
+              <li>
+                <strong>Your age.</strong> A game can ask for the month and year of your birth before you play with strangers or open content for adults. We do not keep it. We keep only the dates on which you reach the ages that matter, such as 13 and 18, and use them only to decide what you may play.
+              </li>
+              <li>
+                <strong>What happens after a report.</strong> In some games we also receive the reported name, and a person looks at it and may change the name or close the player. In others the game acts by itself: when several players report the same person within a short time, it first shows a warning and then closes matches with strangers to that player for some days. If you think it was unfair, write to us and a person will look at it.
+              </li>
+              <li>
+                <strong>Messages to us.</strong> A message sent from inside a game goes to a form hosted on Google Forms, with your player name and number, the version of the game, your phone model and system, how you sign in and whether you have a subscription. We use it to help you and to fix the game.
+              </li>
+              <li>
+                <strong>How the game is used.</strong> Google Firebase counts events such as a finished match, a watched ad or a purchase. We do not attach your name or what you write to them.
+              </li>
+              <li>
+                <strong>Crashes.</strong> When the game breaks, Firebase Crashlytics tells us where in the game it happened, on which phone model and system version, with a number for the installation. It does not say who you are.
+              </li>
+              <li>
+                <strong>Notifications,</strong> if you allow them. Reminders are set by your phone itself. For news about the game, Firebase keeps an address for your device.
+              </li>
+            </ul>
+
+            <h3 id="delete-account">d. Deleting your player and account</h3>
+            <p>
+              This applies to every online game by {STUDIO_NAME}. In the game, open Settings, then
+              Account (บัญชี), then Delete account (ลบบัญชี). This also works if you play without an
+              account. It removes your player, name, progress and linked sign-ins from our server, and
+              it cannot be undone. Each game has its own player, so delete it in each.
+            </p>
+            <p>
+              Without the game, write to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Delete my account")}`}>
+                {CONTACT_EMAIL}
+              </a>{" "}
+              and tell us which game, your player name and how you signed in; we may ask a question to
+              make sure the account is yours. Apple and Google keep their own records of purchases.
+              Deleting the account does not cancel a subscription: do that in the App Store or Google
+              Play.
+            </p>
+
+            <h3>e. Mixed reality apps on Meta Quest</h3>
+            <p>
+              Our mixed reality apps use a few headset features while they
               run, and only on the headset itself:
             </p>
             <ul>
@@ -72,10 +210,10 @@ export default function PrivacyPolicy() {
               headset and deleted when you uninstall the app.
             </p>
 
-            <h3>c. The store you get the game from</h3>
+            <h3>f. The store you get the game from</h3>
             <p>
-              Our games are distributed through storefronts such as Steam, itch.io and the Meta
-              Horizon Store. Those platforms have their own accounts, their own payment handling
+              Our games are distributed through storefronts such as Steam, itch.io, the Meta
+              Horizon Store, the App Store and Google Play. Those platforms have their own accounts, their own payment handling
               and their own data collection, all governed by their own privacy policies rather
               than this one — see{" "}
               <a
@@ -98,7 +236,7 @@ export default function PrivacyPolicy() {
               identify individual players.
             </p>
 
-            <h3>d. Feedback you choose to send us</h3>
+            <h3>g. Feedback you choose to send us</h3>
             <p>
               Some builds offer a feedback button that opens an optional form hosted on Google
               Forms. It requires no sign-in, and you decide what to write. If you include your
@@ -106,7 +244,7 @@ export default function PrivacyPolicy() {
               the form submission under its own privacy policy.
             </p>
 
-            <h3>e. This website</h3>
+            <h3>h. This website</h3>
             <p>
               This site is a set of static pages hosted on GitHub Pages. It sets{" "}
               <strong>no cookies</strong> and carries no analytics, no advertising and no
@@ -124,10 +262,11 @@ export default function PrivacyPolicy() {
               <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">
                 its own privacy policy
               </a>
-              .
+              . An invitation to a room of one of our games opens a page here; the room number stays in
+              your browser and is not sent to us.
             </p>
 
-            <h3>f. Contact information</h3>
+            <h3>i. Contact information</h3>
             <p>
               If you contact us by email, we receive your email address and whatever you choose
               to tell us, and we keep it only as long as needed to answer you.
@@ -141,9 +280,15 @@ export default function PrivacyPolicy() {
 
           <section>
             <h2>2. How We Use Your Information</h2>
-            <p>We use the little information we receive to:</p>
+            <p>We use the information we receive to:</p>
             <ul>
               <li>Provide, maintain, and improve the functionality of our Service.</li>
+              <li>
+                Run our online games: keep your progress, bring you together with other players, pass
+                on what you play to them, check purchases, and prevent cheating and abuse.
+              </li>
+              <li>Keep bad language out of names and answers, and content for adults away from minors.</li>
+              <li>Show ads in our online games, which pay for the free game, and count how some of them are used.</li>
               <li>Understand what players think of a game so we can make it better.</li>
               <li>Respond to user inquiries and provide customer support.</li>
               <li>Comply with legal obligations.</li>
@@ -158,12 +303,16 @@ export default function PrivacyPolicy() {
             </p>
             <ul>
               <li>
-                Consent: when you choose to send us feedback or write to us, you decide what to
-                share, and you can withdraw it at any time by asking us to delete it.
+                Contract: in our online games, to give you the game, your progress and what you bought.
+              </li>
+              <li>
+                Consent: when you choose to send us feedback or write to us, allow notifications, or
+                accept personalised ads where you are asked. You can withdraw it at any time.
               </li>
               <li>
                 Legitimate Interests: for operational purposes such as delivering this website
-                securely and maintaining and improving the Service.
+                securely, handling reports, filtering bad language, protecting minors, preventing cheating
+                and abuse, and maintaining and improving the Service.
               </li>
               <li>Legal Obligation: when required to comply with applicable laws.</li>
             </ul>
@@ -176,18 +325,25 @@ export default function PrivacyPolicy() {
             <h3>a. Service Providers</h3>
             <p>
               We rely on a small number of third parties to run the Service: the storefront
-              distributing a game (such as Valve, itch.io or Meta), GitHub for hosting this website,
-              Google for the optional feedback form, and our email provider. Each processes data
-              under its own privacy policy and only for the purposes described in section 1.
+              distributing a game (such as Valve, itch.io, Meta, Apple or Google), GitHub for hosting this website,
+              Google for the optional feedback form, our email provider, and for our online games the
+              providers named in sections 1b and 1c. Each processes data under its own privacy policy and only
+              for the purposes described in section 1.
             </p>
 
-            <h3>b. Legal Compliance</h3>
+            <h3>b. Other Players</h3>
+            <p>
+              In our online games, the people you play with see what sections 1b and 1c describe. That is what
+              a multiplayer game is, and it cannot be turned off.
+            </p>
+
+            <h3>c. Legal Compliance</h3>
             <p>
               We may disclose your information if required to do so by law or in response to valid legal requests by
               public authorities.
             </p>
 
-            <h3>c. Business Transfers</h3>
+            <h3>d. Business Transfers</h3>
             <p>
               If the business behind {STUDIO_NAME} undergoes a merger, acquisition, or asset
               sale, your information may be transferred as part of that transaction. You will be
@@ -199,8 +355,7 @@ export default function PrivacyPolicy() {
             <h2>5. International Data Transfers</h2>
             <p>
               Some of the providers listed in section 4 are established outside the European
-              Economic Area, including in the United States, so the limited information they
-              handle on our behalf may be processed there. Where that happens we rely on the
+              Economic Area, including in the United States, and for our online games in Asia, so the information they handle on our behalf may be processed there. Where that happens we rely on the
               safeguards those providers put in place under the GDPR, such as the European
               Commission&rsquo;s adequacy decisions or Standard Contractual Clauses.
             </p>
@@ -212,8 +367,14 @@ export default function PrivacyPolicy() {
               We retain your information only as long as necessary to fulfill the purposes
               outlined in this Privacy Policy, or as required by law. In practice that means
               correspondence and feedback are kept while they are still useful and then deleted.
-              Your game progress is not ours to retain at all — it lives in a save file on your
-              own device, and clearing it removes it permanently.
+              Progress in our offline games is not ours to retain at all: it lives in a save file on
+              your own device, and clearing it removes it permanently.
+            </p>
+            <p>
+              Your player in an online game is kept until you delete it (see section 1d). What is said,
+              written or drawn in a match ends with the match; we keep no record of it. Reports, error
+              notes and usage counts are kept only as long as they are needed to deal with abuse, find
+              faults and see how the game is doing.
             </p>
           </section>
 
@@ -228,6 +389,14 @@ export default function PrivacyPolicy() {
               <li>Objection: Object to data processing based on legitimate interests.</li>
               <li>Portability: Request the transfer of your data to another service.</li>
               <li>Withdraw Consent: Withdraw consent for processing where applicable.</li>
+              <li>
+                Human review: Ask for a person to look at a decision the game made automatically, such as
+                closing matches with strangers after reports.
+              </li>
+              <li>
+                Advertising: Refuse ads based on your data, in your phone&rsquo;s settings or in the
+                game. Some laws, such as California&rsquo;s, call this opting out of &ldquo;sharing&rdquo;.
+              </li>
             </ul>
             <p>
               To exercise these rights, please contact us at{" "}
@@ -235,18 +404,23 @@ export default function PrivacyPolicy() {
               accordance with applicable laws. If you are in the European Union and believe we
               have not handled your data properly, you may also complain to a supervisory
               authority — in Poland that is the President of the Personal Data Protection Office
-              (Prezes Urzędu Ochrony Danych Osobowych, UODO).
+              (Prezes Urzędu Ochrony Danych Osobowych, UODO). If you
+              are in Thailand, you have these rights under the Personal Data Protection Act (PDPA) and
+              may complain to the Personal Data Protection Committee.
             </p>
           </section>
 
           <section>
             <h2>8. Children&rsquo;s Privacy</h2>
             <p>
-              Our Service is not intended for children under 13 years old (or the minimum age in your jurisdiction). We
-              do not knowingly collect personal data from children. If you believe we have collected data from a child
-              under this age, please contact us at{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, and we will take steps
-              to delete it.
+              Our Service is not intended for children under 13 years old (or the minimum age in your
+              jurisdiction). We do not knowingly collect personal data from children. If the law where
+              you live asks for a parent&rsquo;s permission at your age, please ask them before you play
+              online or buy something. Where a game asks for your age, players who say they are under 13 cannot play with
+              strangers, and content for adults opens only to players who say they are 18 or older. If you
+              believe we have collected data from a child, please contact us at{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, and we will take steps to delete
+              it.
             </p>
           </section>
 

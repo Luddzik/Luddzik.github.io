@@ -1,4 +1,4 @@
-import { findGame } from "./games"
+import { findGame, fullTitle } from "./games"
 
 /**
  * The home page is one fixed frame with views dissolving inside it, routed by
@@ -51,7 +51,8 @@ export const routeTitle = (route: Route) => {
       ? "Iskra Games"
       : `${route.section[0].toUpperCase()}${route.section.slice(1)} — Iskra Games`
   }
-  const title = findGame(route.slug)?.title ?? ""
+  const game = findGame(route.slug)
+  const title = game ? fullTitle(game) : ""
   return route.kind === "gameplay"
     ? `${title} gameplay — Iskra Games`
     : `${title} — Iskra Games`

@@ -1,0 +1,12 @@
+You paint key art for the website of ISKRA Games, for a cat game. page-neuroshift.png shows how the studio's first game appears on its own page: ONE full picture from edge to edge, a real place with depth, the characters large on the right, the facts as white text on the calm left. page-front.png shows the front page, where the same picture is seen through a slanted column. The owner wants the cat games to look like that. He has rejected two rounds: first a small, newly drawn cat in the middle of an empty field; then a giant cropped head in front of a plain wall of colour. So this time: A REAL SCENE, rich and full of small things to discover, as a film poster for the game, with the game's cat as its star doing something.
+
+THE CAT IS THE GAME'S OWN CAT. The other attached files are the original drawings. Same head shape, ears, half-closed eyes looking to the side, tiny flat mouth, markings, whiskers, line weight and colours. New pose, same cat. Compare with the originals before you accept it. Whole body or a natural part of it hidden by something in the scene; never a limb with a visible cut end, correct number of legs, one tail.
+
+FORMAT: landscape 2400 x 1350, painted to all four edges, no frame.
+ - The cat with its action stands between 50 and 88 percent of the width, its face between 25 and 50 percent of the height, the whole figure 65 to 85 percent of the height. A column 1000 pixels wide around the cat must work as a poster by itself; the narrowest one is 560 pixels wide and must still show the face.
+ - The left 42 percent: the same place going on, quieter and darker, no important thing; white text lies over it.
+ - The top 20 percent above the cat: calm enough for the game's lettering.
+STYLE: exactly the game's: flat colours, hand-inked slightly broken dark lines, worn stamped texture. Three clear depths: big dark shapes in front, the cat, the place behind in few related tones. A deep evening or night palette with one strong warm light colour, so the cat glows by contrast, not by an effect. NEVER: gradients, glow, 3D, clay, glass, confetti, speech bubbles, people, the other game's cat, readable letters or numbers in any script (signs show pictures or paw prints), flags, temples or Buddha images, royal symbols.
+Look at your result small, in black and white, and cropped to those two columns. Up to three tries. Write only into design/iskra-games-r12/ (file name below). Do not touch the site's code. End with one line: any fault left.
+
+THE PICTURE:
