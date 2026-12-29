@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       <main className={styles.page} id="top">
         <div className={styles.container}>
           <h1>Privacy Policy</h1>
-          <p className={styles.lastUpdated}>Last Updated: 27 December, 2026</p>
+          <p className={styles.lastUpdated}>Last Updated: 29 December, 2026</p>
 
           <p className={styles.intro}>Thank you for playing our games!</p>
 
@@ -31,21 +31,44 @@ export default function PrivacyPolicy() {
             <h2>1. Information We Collect</h2>
             <p>
               What we collect depends on what a game does, not on its name, so this policy describes
-              it by feature. Games that run offline send us nothing (section 1a). Games played online
+              it by feature. Games that run offline send us nothing, but some of them show ads (section 1a). Games played online
               need some information to work (sections 1b to 1d). This website is a set of static pages.
               We do not sell your personal information for money, and we have never done so. The ads in
-              our phone games can be based on data about your device; see section 1b.
+              our phone games can be based on data about your device; see sections 1a and 1b.
             </p>
 
             <h3 id="offline-games">a. Games that run offline</h3>
             <p>
-              These games have <strong>no account and no password</strong>, no advertising, and no
-              analytics, telemetry or crash-reporting software of our own. Nothing you do in a
-              game is sent to us.
+              These games have <strong>no account and no password</strong>, and no analytics,
+              telemetry or crash-reporting software of our own. Nothing you do in a game is sent
+              to us.
             </p>
             <p>
-              Your progress is written to a save file on your own device. It stays there,
-              deleting it deletes the data, and we never receive a copy.
+              Your progress, your settings and a note of what you bought are kept on your own
+              device. Deleting the game deletes them there, and we never receive a copy. If you
+              back up your phone, that backup may contain them.
+            </p>
+            <p>
+              <strong>Ads.</strong> Most of our offline games have none. Some of our free phone
+              games are paid for by ads from Google AdMob. To show and measure ads, prevent fraud and fix faults, Google and its
+              partners may process your device&rsquo;s advertising identifier or another device
+              identifier, your IP address and the approximate location derived from it, how you use
+              the app and its ads (such as starts, taps and views), and technical data such as crash
+              and speed reports. In the European Economic Area, the United Kingdom and Switzerland
+              you are asked for your consent before ads are loaded, and on an iPhone or iPad Apple
+              also asks whether the app may track you. The game plays the same whatever you answer.
+              You can change your choice in your phone&rsquo;s settings, or in the game under
+              Settings where that option is offered. See{" "}
+              <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">
+                how Google uses this data
+              </a>
+              .
+            </p>
+            <p>
+              <strong>Purchases.</strong> Where a game sells something, such as playing without ads,
+              Apple or Google handles the payment. We never see your payment details, only sales
+              reports that do not name you. After you buy playing without ads, the game loads no
+              more ads.
             </p>
 
             <h3 id="online-games">b. Games played online</h3>
@@ -288,7 +311,7 @@ export default function PrivacyPolicy() {
                 on what you play to them, check purchases, and prevent cheating and abuse.
               </li>
               <li>Keep bad language out of names and answers, and content for adults away from minors.</li>
-              <li>Show ads in our online games, which pay for the free game, and count how some of them are used.</li>
+              <li>Show ads in some of our games, which pay for the free game, and count how some of our online games are used.</li>
               <li>Understand what players think of a game so we can make it better.</li>
               <li>Respond to user inquiries and provide customer support.</li>
               <li>Comply with legal obligations.</li>
@@ -326,7 +349,7 @@ export default function PrivacyPolicy() {
             <p>
               We rely on a small number of third parties to run the Service: the storefront
               distributing a game (such as Valve, itch.io, Meta, Apple or Google), GitHub for hosting this website,
-              Google for the optional feedback form, our email provider, and for our online games the
+              Google for the optional feedback form and for the ads in some games (sections 1a and 1b), our email provider, and for our online games the
               providers named in sections 1b and 1c. Each processes data under its own privacy policy and only
               for the purposes described in section 1.
             </p>
