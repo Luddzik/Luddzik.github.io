@@ -94,6 +94,9 @@ export default function PrivacyPolicy() {
                 <strong>Reports.</strong> If you report another player, or are reported, we keep the player numbers of both and the date. Section 1c says what happens then.
               </li>
               <li>
+                <strong>Blocked players.</strong> In some games, if you block another player, we keep their player number, name and colour in your list until you unblock them or delete your account.
+              </li>
+              <li>
                 <strong>Technical data.</strong> Our providers process your IP address, an approximate location derived from it, your device type and the time you signed in. If something goes wrong on our server, the error is noted with your player number.
               </li>
             </ul>
