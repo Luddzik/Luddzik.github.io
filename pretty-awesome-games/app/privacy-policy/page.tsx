@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
       <main className={styles.page} id="top">
         <div className={styles.container}>
           <h1>Privacy Policy</h1>
-          <p className={styles.lastUpdated}>Last Updated: 29 December, 2026</p>
+          <p className={styles.lastUpdated}>Last Updated: 30 December, 2026</p>
 
           <p className={styles.intro}>Thank you for playing our games!</p>
 
@@ -164,7 +164,7 @@ export default function PrivacyPolicy() {
                 <strong>What you write.</strong> Answers you write for other players go through our server, where bad words, links and phone numbers are replaced with ***. The server does not keep them. They are shown to the players of that match, and your name can be shown with them.
               </li>
               <li>
-                <strong>Drawings and stickers.</strong> They are shown to the players of that match and are not kept afterwards.
+                <strong>Drawings and stickers.</strong> They are shown to the players of that match and are not kept afterwards. If a drawing is reported, we keep the latest reported one with the data of the player who drew it, to deal with the report.
               </li>
               <li>
                 <strong>Votes.</strong> The players of a match can see how many votes each answer received.
@@ -398,7 +398,8 @@ export default function PrivacyPolicy() {
             </p>
             <p>
               Your player in an online game is kept until you delete it (see section 1d). What is said,
-              written or drawn in a match ends with the match; we keep no record of it. Reports, error
+              written or drawn in a match ends with the match; we keep no record of it. The one exception is a reported drawing: it
+              is kept until a newer report replaces it or that player is deleted. Reports, error
               notes and usage counts are kept only as long as they are needed to deal with abuse, find
               faults and see how the game is doing.
             </p>
